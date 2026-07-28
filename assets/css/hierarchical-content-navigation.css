@@ -1,0 +1,107 @@
+.hierarchical-content-navigation {
+	width: 100%;
+	max-width: 960px;
+	margin: 0 auto clamp(2rem, 4vw, 3rem);
+}
+
+.hierarchical-content-navigation__level {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.65rem;
+}
+
+.hierarchical-content-navigation__level + .hierarchical-content-navigation__level {
+	margin-top: 1.25rem;
+}
+
+.hierarchical-content-navigation__level--children {
+	padding: 1rem;
+	border: 1px solid rgba(86, 99, 107, 0.16);
+	border-radius: 12px;
+	background: #f7f8fa;
+}
+
+.hierarchical-content-navigation__label {
+	margin-right: 0.15rem;
+	color: #56636b;
+	font-weight: 700;
+}
+
+.hierarchical-content-navigation__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 42px;
+	padding: 0.55rem 1rem;
+	box-sizing: border-box;
+	border: 1px solid var(
+		--hcn-accent-color,
+		var(--ast-global-color-0, #1e73be)
+	);
+	border-radius: 999px;
+	background: #fff;
+	color: var(
+		--hcn-accent-color,
+		var(--ast-global-color-0, #1e73be)
+	);
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+	white-space: normal;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+.hierarchical-content-navigation__link:hover,
+.hierarchical-content-navigation__link:focus-visible,
+.hierarchical-content-navigation__link.is-active,
+.hierarchical-content-navigation__link[aria-current="page"] {
+	border-color: var(
+		--hcn-accent-color,
+		var(--ast-global-color-0, #1e73be)
+	);
+	background: var(
+		--hcn-accent-color,
+		var(--ast-global-color-0, #1e73be)
+	);
+	color: #fff;
+	text-decoration: none;
+}
+
+.hierarchical-content-navigation__link:focus-visible {
+	outline: 3px solid var(
+		--hcn-focus-color,
+		var(--ast-global-color-1, #54595f)
+	);
+	outline-offset: 2px;
+}
+
+@media (max-width: 544px) {
+	.hierarchical-content-navigation {
+		margin-bottom: 2rem;
+	}
+
+	.hierarchical-content-navigation__level {
+		gap: 0.5rem;
+	}
+
+	.hierarchical-content-navigation__level--children {
+		padding: 0.85rem;
+	}
+
+	.hierarchical-content-navigation__label {
+		flex-basis: 100%;
+		margin: 0 0 0.15rem;
+		text-align: center;
+	}
+
+	.hierarchical-content-navigation__link {
+		min-height: 40px;
+		padding: 0.5rem 0.8rem;
+		font-size: 0.95rem;
+	}
+}
