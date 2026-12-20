@@ -2,9 +2,9 @@
 Contributors: alex5060
 Tags: taxonomy, archive, navigation, shortcode
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,13 @@ The component exposes `--hcn-accent-color` and `--hcn-focus-color` CSS custom
 properties for visual customization.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix: active link detection on sites installed in a sub-directory.
+* Fix: absolute URLs are now accepted in the `archive_url` attribute.
+* Security: sanitize the request URI before parsing it.
+* Performance: the stylesheet is only loaded on pages that render the navigation.
+* Dev: longer, unique prefix for plugin constants.
 
 = 1.0.0 =
 * Initial release.
