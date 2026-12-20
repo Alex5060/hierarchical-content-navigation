@@ -97,10 +97,12 @@ function hierarchical_content_navigation_url_is_active( $url ) {
 		return false;
 	}
 
+	// REQUEST_URI already contains the install sub-directory, so it must not
+	// be passed through home_url(), which would prepend it a second time.
 	$request_uri = isset( $_SERVER['REQUEST_URI'] )
-		? wp_unslash( $_SERVER['REQUEST_URI'] )
+		? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) )
 		: '/';
-	$current     = wp_parse_url( home_url( $request_uri ), PHP_URL_PATH );
+	$current     = wp_parse_url( $request_uri, PHP_URL_PATH );
 	$target      = wp_parse_url( $url, PHP_URL_PATH );
 
 	return untrailingslashit( (string) $current )
@@ -179,8 +181,15 @@ function hierarchical_content_navigation_render( $attributes, $shortcode = 'hier
 		}
 	}
 
-	if ( '' !== trim( $attributes['archive_url'] ) ) {
-		$archive_url = home_url( '/' . ltrim( $attributes['archive_url'], '/' ) );
+	$custom_archive_url = trim( (string) $attributes['archive_url'] );
+
+	if ( '' !== $custom_archive_url ) {
+		$scheme = wp_parse_url( $custom_archive_url, PHP_URL_SCHEME );
+
+		// Absolute URLs are used as is; relative paths are resolved from the site home.
+		$archive_url = in_array( strtolower( (string) $scheme ), array( 'http', 'https' ), true )
+			? esc_url_raw( $custom_archive_url )
+			: home_url( '/' . ltrim( $custom_archive_url, '/' ) );
 	} elseif ( $base_parent_term instanceof WP_Term ) {
 		$archive_url = get_term_link( $base_parent_term );
 
@@ -240,6 +249,10 @@ function hierarchical_content_navigation_render( $attributes, $shortcode = 'hier
 			);
 		}
 	}
+
+	// Late enqueue: WordPress prints the stylesheet in the footer if the
+	// header has already been sent.
+	wp_enqueue_style( 'hierarchical-content-navigation' );
 
 	$output  = '<nav class="hierarchical-content-navigation" aria-label="' . esc_attr( $attributes['aria_label'] ) . '">';
 	$output .= '<div class="hierarchical-content-navigation__level hierarchical-content-navigation__level--main">';

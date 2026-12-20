@@ -39,7 +39,7 @@ Available attributes:
 | `taxonomy` | `category` | Hierarchical taxonomy to navigate |
 | `parent` | empty | Numeric base term ID |
 | `parent_slug` | empty | Base term slug; takes priority over `parent` |
-| `archive_url` | detected | Explicit URL for the “all content” link |
+| `archive_url` | detected | Explicit URL for the “all content” link (absolute URL or path relative to the site home) |
 | `all_label` | `All content` | Label of the archive link |
 | `refine_label` | `Refine:` | Label preceding second-level links |
 | `aria_label` | `Content navigation` | Accessible navigation label |
