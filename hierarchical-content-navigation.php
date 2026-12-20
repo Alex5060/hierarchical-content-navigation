@@ -3,7 +3,7 @@
  * Plugin Name:       Hierarchical Content Navigation
  * Plugin URI:        https://github.com/Alex5060/hierarchical-content-navigation
  * Description:       Adds configurable two-level navigation for hierarchical WordPress taxonomy archives.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Alex5060
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HICONAV_VERSION', '1.0.1' );
+define( 'HICONAV_VERSION', '1.0.2' );
 define( 'HICONAV_PLUGIN_FILE', __FILE__ );
 define( 'HICONAV_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'HICONAV_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
