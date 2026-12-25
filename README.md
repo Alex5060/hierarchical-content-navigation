@@ -10,7 +10,7 @@ navigation for post type archives and hierarchical taxonomies.
 
 ## Installation
 
-Download or clone this repository into:
+Install it from the [WordPress.org plugin directory](https://wordpress.org/plugins/hierarchical-content-navigation/), or download or clone this repository into:
 
 ```text
 wp-content/plugins/hierarchical-content-navigation
@@ -71,3 +71,19 @@ properties from your theme:
 ## License
 
 GPL-2.0-or-later.
+
+## Releasing
+
+Pushing a `v*` tag runs the CI: PHP lint, Plugin Check, a GitHub release with
+the zip, then the deployment to WordPress.org SVN (`trunk` and `tags/<version>`).
+
+- The tag, the plugin header `Version` and the readme `Stable tag` must match,
+  or the deployment stops.
+- The package is the same `git archive` as the release zip: files marked
+  `export-ignore` in `.gitattributes` stay out.
+- Icons, banners and screenshots go in `.wordpress-org/` (`icon-256x256.png`,
+  `icon-128x128.png`, `banner-1544x500.png`, `banner-772x250.png`); they are
+  sent to the SVN `assets` folder.
+- The SVN credentials are the `SVN_USERNAME` and `SVN_PASSWORD` secrets of the
+  `wordpress-org` environment, which only `v*` tags can use.
+
