@@ -4,7 +4,7 @@ Tags: taxonomy, archive, navigation, shortcode
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,9 @@ The component exposes `--hcn-accent-color` and `--hcn-focus-color` CSS custom
 properties for visual customization.
 
 == Changelog ==
+
+= 1.0.3 =
+* First release on the WordPress.org plugin directory. No code change.
 
 = 1.0.2 =
 * Readme: contributor set to the plugin author's WordPress.org account.
