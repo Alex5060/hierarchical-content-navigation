@@ -1,5 +1,7 @@
 # Hierarchical Content Navigation
 
+![Hierarchical Content Navigation](.wordpress-org/banner-1544x500.png)
+
 A standalone WordPress plugin that renders accessible, configurable two-level
 navigation for post type archives and hierarchical taxonomies.
 
